@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Nhiên Chay — Thực Phẩm Chay Tươi Sạch &amp; Thuần Thực Vật</title>
+  <meta name="description" content="Cửa hàng thực phẩm chay tươi sạch, giò chả chay thủ công, nấm kho tiêu xanh, gia vị thuần thực vật và combo bữa chay gia đình giao lạnh trong 2 giờ." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2324432d'/%3E%3Cpath d='M16 24c0-8.5 6.8-14.2 8.5-15.8-8.5 0-14.3 5-15.2 12-.4 3 3 4.3 6.7 3.8Z' stroke='%23faf7f2' stroke-width='1.8' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M16 24c0-4.6-2-8.4-4.6-10.8' stroke='%23faf7f2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" role="region" aria-label="Thông báo khuyến mãi">
+    <div class="container announcement-inner">
+      <p>Giao lạnh miễn phí trong 2 giờ cho đơn từ <strong>399.000đ</strong> &nbsp;·&nbsp; Nhập mã <button type="button" class="promo-copy-btn" data-code="ANNHIEN15">ANNHIEN15</button> giảm 15% đơn đầu tiên</p>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a href="#top" class="brand" aria-label="Trang chủ An Nhiên Chay">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M14 24C14 14 22 7 24 5C14 5 7 11 6 19C5.5 22.5 9.5 24.5 14 24Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M14 24C14 18.5 11.5 14 8.5 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>An Nhiên Chay</strong>
+            <small>Thuần thực vật mỗi ngày</small>
+          </span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#combo">Combo tuần</a>
+        <a href="#quy-trinh">Nguồn gốc</a>
+        <a href="#danh-gia">Đánh giá</a>
+        <a href="#goc-bep">Góc bếp chay</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box" aria-label="Tìm kiếm sản phẩm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search-input" placeholder="Tìm món chay, gia vị..." autocomplete="off" />
+        </label>
+        <button type="button" class="icon-btn wishlist-nav-btn" id="wishlist-filter-btn" aria-label="Xem sản phẩm yêu thích" title="Yêu thích">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-9.5-9A5.4 5.4 0 0 1 12 6.8 5.4 5.4 0 0 1 21.5 11c-2 4.3-9.5 9-9.5 9Z"/></svg>
+          <span class="badge-count" id="wishlist-count" hidden>0</span>
+        </button>
+        <button type="button" class="cart-btn" id="cart-open-btn" aria-label="Mở giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12L6 7Z"/><path d="M6 7 5 4H2.5"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+          <span class="cart-btn-label">Giỏ hàng</span>
+          <span class="cart-count-pill" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-search-wrap">
+        <input type="search" id="mobile-search-input" placeholder="Tìm kiếm thực phẩm chay..." />
+      </div>
+      <a href="#san-pham" class="mobile-nav-link">Sản phẩm</a>
+      <a href="#combo" class="mobile-nav-link">Combo bữa chay</a>
+      <a href="#quy-trinh" class="mobile-nav-link">Nguồn gốc &amp; Cam kết</a>
+      <a href="#danh-gia" class="mobile-nav-link">Khách hàng đánh giá</a>
+      <a href="#goc-bep" class="mobile-nav-link">Góc bếp chay</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Bếp chay sạch · Thu hoạch &amp; chế biến mỗi sáng</p>
+          <h1>Bữa chay lành ngon, tròn vị cho gia đình Việt.</h1>
+          <p class="hero-desc">
+            Tuyển chọn nấm hữu cơ Đà Lạt, đậu hũ non tươi không thạch cao, giò chả gói lá chuối và gia vị lên men tự nhiên — giao lạnh tận nơi trong 2 giờ.
+          </p>
+          <div class="hero-ctas">
+            <a href="#san-pham" class="btn btn-primary">Khám phá cửa hàng</a>
+            <button type="button" class="btn btn-outline" id="hero-combo-btn">Thêm Combo 4 Món (-15%)</button>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>4.9/5</dt>
+              <dd>Từ 2.400+ gia đình</dd>
+            </div>
+            <div>
+              <dt>100%</dt>
+              <dd>Thuần thực vật tự nhiên</dd>
+            </div>
+            <div>
+              <dt>2 giờ</dt>
+              <dd>Giao lạnh giữ trọn vị</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="assets/hero.jpg" alt="Mâm cơm chay An Nhiên gồm nấm kho tiêu, gỏi cuốn rau củ, đậu hũ non, cơm gạo lứt và trà sen" />
+          </div>
+          <button type="button" class="hero-feature-card" data-quick-view="nam-kho-tieu" aria-label="Xem nhanh Nấm đùi gà kho tiêu xanh">
+            <img src="assets/nam-kho-tieu.jpg" alt="Nấm đùi gà kho tiêu xanh" />
+            <div>
+              <span class="mini-label">Bán chạy tuần này</span>
+              <strong>Nấm đùi gà kho tiêu xanh</strong>
+              <span class="mini-price">89.000đ</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Cam kết dịch vụ">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-8 6.5-13.5 8.5-15-8.5 0-14 5-15 12 0 2.5 3 3.5 6.5 3Z"/><path d="M12 21c0-4-2-7.5-4.5-10"/></svg>
+          <div>
+            <strong>100% Thuần thực vật</strong>
+            <span>Không ngũ vị tân tuỳ chọn</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
+          <div>
+            <strong>Giao lạnh trong 2 giờ</strong>
+            <span>Nội thành TP.HCM &amp; Hà Nội</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.7 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <strong>Không chất bảo quản</strong>
+            <span>An toàn cho cả trẻ nhỏ</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <div>
+            <strong>Đổi trả trong 24 giờ</strong>
+            <span>Hoàn tiền ngay nếu chưa ưng ý</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section" id="san-pham">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Danh mục chọn lọc</p>
+            <h2>Thực phẩm chay nổi bật</h2>
+          </div>
+          <p class="section-sub">Chọn nhanh theo nhóm món hoặc chế độ ăn để lên thực đơn thanh đạm trong vài phút.</p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Lọc theo danh mục"></div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="filter-bar">
+          <div class="diet-chips" id="diet-chips" aria-label="Lọc theo tiêu chuẩn ăn uống"></div>
+          <div class="filter-right">
+            <span class="result-count" id="result-count">8 sản phẩm</span>
+            <label class="sort-wrap">
+              <span class="sr-only">Sắp xếp sản phẩm</span>
+              <select id="sort-select">
+                <option value="featured">Phổ biến nhất</option>
+                <option value="price-asc">Giá: Thấp đến cao</option>
+                <option value="price-desc">Giá: Cao đến thấp</option>
+                <option value="rating">Đánh giá cao nhất</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Active Filter Hint -->
+        <div class="active-filter-banner" id="active-filter-banner" hidden>
+          <span id="active-filter-text"></span>
+          <button type="button" class="text-link" id="clear-filters-btn">Xóa bộ lọc</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Combo Section -->
+    <section class="combo-section" id="combo">
+      <div class="container combo-grid">
+        <div class="combo-media">
+          <img src="assets/hero.jpg" alt="Combo bữa chay gia đình 4 món tiện lợi" />
+        </div>
+        <div class="combo-copy">
+          <p class="eyebrow">Giải pháp cho ngày bận rộn</p>
+          <h2>Combo Bữa Chay Gia Đình — đủ 4 món cho 3–4 người</h2>
+          <p>Gồm nấm đùi gà kho tiêu xanh, đậu hũ non sốt tương nấm, gỏi cuốn rau củ sốt đậu phộng và cơm gạo lứt hữu cơ. Chỉ cần hâm nóng 10 phút là có mâm cơm ấm cúng, đủ đạm thực vật và chất xơ.</p>
+          <ul class="combo-checklist">
+            <li>Tiết kiệm <strong>15%</strong> so với mua lẻ từng món</li>
+            <li>Đóng gói hộp giấy Kraft &amp; túi giữ nhiệt tái sử dụng</li>
+            <li>Tặng kèm 1 gói trà sen ủ lạnh cho 2 ly</li>
+          </ul>
+          <div class="combo-price-row">
+            <div>
+              <span class="price-now">279.000đ</span>
+              <span class="price-old">328.000đ</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="add-combo-main-btn">Thêm Combo vào giỏ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Sourcing / Process -->
+    <section class="process-section" id="quy-trinh">
+      <div class="container">
+        <div class="section-head centered">
+          <p class="eyebrow">Minh bạch từng nguyên liệu</p>
+          <h2>Từ nông trại đến căn bếp của bạn</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-card">
+            <span class="step-no">01</span>
+            <h3>Thu hoạch từ hợp tác xã</h3>
+            <p>Nấm tươi Đà Lạt, đậu nành không biến đổi gen và rau lá hữu cơ được thu hái theo tiêu chuẩn VietGAP mỗi rạng sáng.</p>
+          </article>
+          <article class="process-card">
+            <span class="step-no">02</span>
+            <h3>Chế biến thủ công mẻ nhỏ</h3>
+            <p>Chả lụa gói lá chuối, sốt nấm XO và đậu hũ non được làm mới theo đơn trong ngày, không dùng phụ gia hay chất tạo ngọt tổng hợp.</p>
+          </article>
+          <article class="process-card">
+            <span class="step-no">03</span>
+            <h3>Đóng gói xanh &amp; giao lạnh</h3>
+            <p>Sử dụng hũ thủy tinh, lá chuối tươi và túi giữ nhiệt sinh học giúp giữ nguyên độ giòn ngọt khi giao đến tay gia đình bạn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section" id="danh-gia">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cảm nhận thực tế</p>
+            <h2>Khách hàng nói gì về An Nhiên</h2>
+          </div>
+          <div class="rating-summary">
+            <strong>4.9</strong>
+            <div>
+              <span class="stars" aria-label="4.9 trên 5 sao">★★★★★</span>
+              <small>Dựa trên 2.418 đánh giá xác thực</small>
+            </div>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p>“Nấm kho tiêu xanh rất vừa miệng, thơm mùi tiêu tươi chứ không hề gắt. Mình đặt combo ngày rằm giao đúng giờ, hộp đóng gói gọn gàng và sạch sẽ.”</p>
+            <footer>
+              <strong>Minh Thư</strong>
+              <span>Quận 3, TP.HCM · Đã mua Nấm kho tiêu</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p>“Chả lụa chay gói lá chuối mềm dai tự nhiên, không bị bột như hàng công nghiệp. Bé nhà mình ăn kèm bánh mì buổi sáng rất thích.”</p>
+            <footer>
+              <strong>Anh Tuấn</strong>
+              <span>Cầu Giấy, Hà Nội · Đã mua Chả lụa chay</span>
+            </footer>
+          </article>
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <p>“Bộ đôi sốt nấm XO với nước tương ủ giúp mình nấu món chay nhanh hơn hẳn. Chỉ cần xào rau củ với nửa thìa sốt là cả nhà khen ngon.”</p>
+            <footer>
+              <strong>Lan Hương</strong>
+              <span>Bình Thạnh, TP.HCM · Đã mua Combo Sốt Chay</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal / Recipes -->
+    <section class="journal-section" id="goc-bep">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Góc bếp chay</p>
+            <h2>Gợi ý thực đơn thanh đạm</h2>
+          </div>
+          <a href="#san-pham" class="text-link">Mua nguyên liệu tương ứng →</a>
+        </div>
+        <div class="journal-grid">
+          <article class="journal-card">
+            <img src="assets/dau-hu-non.jpg" alt="Đậu hũ non sốt tương nấm gừng mè" />
+            <div class="journal-body">
+              <span class="mini-label">10 phút · Dễ làm</span>
+              <h3>Đậu hũ non hấp sốt gừng mè cho bữa tối nhẹ bụng</h3>
+              <p>Chỉ cần chần nhẹ đậu hũ non tươi, rưới nước tương ủ nấm hương và rắc mè rang vàng.</p>
+            </div>
+          </article>
+          <article class="journal-card">
+            <img src="assets/gao-lut.jpg" alt="Cơm gạo lứt hữu cơ ăn kèm món kho chay" />
+            <div class="journal-body">
+              <span class="mini-label">Sống khỏe · Dinh dưỡng</span>
+              <h3>Bí quyết nấu cơm gạo lứt mềm dẻo, không bị khô</h3>
+              <p>Tỉ lệ ngâm nước ấm và mẹo thêm vài giọt dầu mè ép lạnh giúp hạt gạo tơi thơm.</p>
+            </div>
+          </article>
+          <article class="journal-card">
+            <img src="assets/hat-dinh-duong.jpg" alt="Granola hạt sen ngũ cốc cho bữa sáng" />
+            <div class="journal-body">
+              <span class="mini-label">Bữa sáng · 5 phút</span>
+              <h3>3 cách kết hợp granola hạt sen cùng sữa hạt</h3>
+              <p>Thay đổi thực đơn sáng năng lượng với chuối chín, hạt chia và sữa hạnh nhân không đường.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+      <div class="container newsletter-box">
+        <div>
+          <p class="eyebrow">Thực đơn mới mỗi thứ Hai</p>
+          <h2>Nhận mã giảm 15% &amp; công thức chay hàng tuần</h2>
+          <p>Chúng tôi chỉ gửi thực đơn chọn lọc và ưu đãi ngày rằm, mồng một. Hủy đăng ký bất cứ lúc nào.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Địa chỉ email của bạn</label>
+          <input type="email" id="newsletter-email" placeholder="tenban@email.com" required />
+          <button type="submit" class="btn btn-primary">Đăng ký</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M14 24C14 14 22 7 24 5C14 5 7 11 6 19C5.5 22.5 9.5 24.5 14 24Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M14 24C14 18.5 11.5 14 8.5 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>An Nhiên Chay</strong>
+            <small>Thuần thực vật mỗi ngày</small>
+          </span>
+        </div>
+        <p>Thương hiệu thực phẩm chay demo được thiết kế theo tiêu chuẩn thương mại điện tử hiện đại: rõ ràng, tin cậy và tối ưu trải nghiệm mua sắm.</p>
+        <p class="footer-contact">Hotline (demo): 1900 6868 &nbsp;·&nbsp; 128 Nguyễn Đình Chiểu, Q.3, TP.HCM</p>
+      </div>
+
+      <div>
+        <h4>Cửa hàng</h4>
+        <ul>
+          <li><a href="#san-pham">Tất cả sản phẩm</a></li>
+          <li><a href="#combo">Combo gia đình</a></li>
+          <li><a href="#san-pham">Gia vị &amp; nước sốt</a></li>
+          <li><a href="#san-pham">Hạt &amp; gạo lứt</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#quy-trinh">Quy trình bảo quản</a></li>
+          <li><a href="#quy-trinh">Giao hàng lạnh 2 giờ</a></li>
+          <li><a href="#danh-gia">Đổi trả &amp; hoàn tiền</a></li>
+          <li><a href="#goc-bep">Câu hỏi thường gặp</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Chính sách</h4>
+        <ul>
+          <li><a href="#top">Bảo mật thông tin</a></li>
+          <li><a href="#top">Điều khoản sử dụng</a></li>
+          <li><a href="#top">Chứng nhận an toàn</a></li>
+          <li><a href="#top">Hợp tác nông trại</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2027 An Nhiên Chay. Giao diện demo thương mại điện tử (dữ liệu mô phỏng).</span>
+      <span>Thanh toán hỗ trợ: COD · VietQR · MoMo · Thẻ</span>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-title">Giỏ hàng của bạn</h2>
+      <button type="button" class="icon-btn" id="cart-close-btn" aria-label="Đóng giỏ hàng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shipping-progress">
+      <p id="shipping-progress-text">Mua thêm <strong>399.000đ</strong> để được miễn phí giao hàng lạnh</p>
+      <div class="progress-track"><div class="progress-fill" id="shipping-progress-bar"></div></div>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container"></div>
+
+    <div class="drawer-footer" id="cart-footer" hidden>
+      <form class="promo-form" id="promo-form">
+        <input type="text" id="promo-input" placeholder="Nhập mã (ANNHIEN15 / FREESHIP)" autocomplete="off" />
+        <button type="submit" class="btn btn-outline btn-sm">Áp dụng</button>
+      </form>
+      <p class="promo-status" id="promo-status" hidden></p>
+
+      <dl class="cart-totals">
+        <div><dt>Tạm tính</dt><dd id="cart-subtotal">0đ</dd></div>
+        <div id="cart-discount-row" hidden><dt>Giảm giá</dt><dd id="cart-discount">-0đ</dd></div>
+        <div><dt>Phí giao lạnh</dt><dd id="cart-shipping">25.000đ</dd></div>
+        <div class="total-final"><dt>Tổng thanh toán</dt><dd id="cart-total">0đ</dd></div>
+      </dl>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkout-open-btn">Tiến hành đặt hàng</button>
+    </div>
+  </aside>
+
+  <!-- Quick View / Product Detail Modal -->
+  <div class="modal-backdrop" id="product-modal-backdrop" hidden>
+    <div class="modal-dialog product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <button type="button" class="icon-btn modal-close" id="pm-close-btn" aria-label="Đóng chi tiết sản phẩm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal-backdrop" hidden>
+    <div class="modal-dialog checkout-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
+      <button type="button" class="icon-btn modal-close" id="co-close-btn" aria-label="Đóng thanh toán">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="checkout-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
